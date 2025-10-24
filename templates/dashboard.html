@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Mon Application{% endblock %}
+
+{% block content %}
+<div class="dashboard-card">
+    <div class="user-info">
+        <h2>👋 Bienvenue, {{ user.name }} !</h2>
+        <p>{{ user.email }}</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: 15px; color: white;">
+            <h3 style="margin-bottom: 0.5rem;">📊 Statistiques</h3>
+            <p style="font-size: 2rem; font-weight: bold;">1</p>
+            <p>Compte actif</p>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 1.5rem; border-radius: 15px; color: white;">
+            <h3 style="margin-bottom: 0.5rem;">🔒 Sécurité</h3>
+            <p style="font-size: 1.2rem; font-weight: bold;">Protégé</p>
+            <p>Connexion sécurisée</p>
+        </div>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px;">
+        <h3 style="margin-bottom: 1rem; color: #333;">⚙️ Actions rapides</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <button class="btn btn-secondary" style="width: auto;">
+                Modifier mon profil
+            </button>
+            <button class="btn btn-secondary" style="width: auto;">
+                Changer mon mot de passe
+            </button>
+        </div>
+    </div>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+        <a href="{{ url_for('logout') }}" style="text-decoration: none;">
+            <button class="btn btn-danger" style="width: auto; padding: 0.75rem 2rem;">
+                Se déconnecter
+            </button>
+        </a>
+    </div>
+</div>
+{% endblock %}

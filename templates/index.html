@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - Mon Application{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="card-title">Bienvenue ! 👋</h1>
+    <p class="card-subtitle">Gérez votre compte en toute simplicité</p>
+    
+    <div style="margin-top: 2rem;">
+        <p style="color: #666; text-align: center; margin-bottom: 1.5rem;">
+            Connectez-vous ou créez un compte pour accéder à votre espace personnel.
+        </p>
+        
+        <a href="{{ url_for('login') }}" style="text-decoration: none;">
+            <button class="btn btn-primary" style="margin-bottom: 1rem;">
+                Se connecter
+            </button>
+        </a>
+        
+        <a href="{{ url_for('register') }}" style="text-decoration: none;">
+            <button class="btn btn-secondary">
+                Créer un compte
+            </button>
+        </a>
+    </div>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+        <p style="color: #999; font-size: 0.875rem;">
+            ✨ Connexion sécurisée avec Google disponible
+        </p>
+    </div>
+</div>
+{% endblock %}

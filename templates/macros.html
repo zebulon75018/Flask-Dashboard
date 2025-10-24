@@ -1,0 +1,37 @@
+
+
+{% macro render_menu(items, depth=1, max_depth=5, current_url='') %}
+
+<ul class="nav-list">            
+    <!-- Search bar -->
+    <li>
+      <i class='bx bx-search'></i>
+      <input type="text" placeholder="Search...">
+      <span class="tooltip">Search</span>
+    </li>
+    <!-- List of navigation items -->
+    {% for item in items %}    
+    <li>    
+      <a href="{{item.url}}">
+        <i class="bx {{ item.icon | default('bx-circle') }} "></i>
+        <span class="links_name">{{item.label}}</span>
+      </a>
+      <span class="tooltip">{{item.label}}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro render_siderbar(items) %}
+<!-- Sidebar for navigation -->
+ <div class="sidebar">
+    <div class="logo-details">
+      <!-- Icon and logo name -->
+      <i class='bx bxl-c-plus-plus icon'></i>
+      <div class="logo_name">Codepen</div>
+      <i class='bx bx-menu' id="btn"></i> <!-- Menu button to toggle sidebar -->
+    </div>
+    {{render_menu(items, depth=1, max_depth=5, current_url=request.path) }}
+
+</div>
+{% endmacro %}
